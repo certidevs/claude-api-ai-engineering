@@ -1,0 +1,28 @@
+[project]
+name = "claude-api-ai-engineering"
+version = "0.1.0"
+description = "Código, datos y prácticas del curso de la API de Claude con Python"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic",
+    "ipykernel",
+    "matplotlib",
+    "pandas",
+    "pydantic",
+    "python-dotenv",
+]
+
+[dependency-groups]
+comprobacion = [
+    "nbclient",
+    "nbconvert",
+    "nbformat",
+    "pytest",
+]
+
+[tool.uv]
+# El repositorio no se instala como paquete: cada carpeta de lección se ejecuta tal cual.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

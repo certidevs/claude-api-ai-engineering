@@ -1,0 +1,26 @@
+# Entorno y claves
+.venv/
+.env
+
+# Datos: se bajan con datos/descargar.py y no se suben
+datos/*
+!datos/descargar.py
+
+# Ficheros que generan las lecciones y las prácticas
+chat.json
+propuestas.json
+*.png
+
+# Python y cuadernos
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+fichas.jsonl
+registro.jsonl
+lote.txt

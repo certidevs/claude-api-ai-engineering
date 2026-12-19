@@ -1,0 +1,26 @@
+name: comprobar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Instalar las bibliotecas
+        run: uv sync --group comprobacion
+
+      - name: Descargar los datos de Brújula
+        run: uv run python datos/descargar.py
+
+      # Las pruebas no llaman a la API: usan respuestas escritas a mano y un servidor
+      # simulado. Los cuadernos que sí llaman a la API se comprueban solo en su código.
+      - name: Comprobar cuadernos, scripts, prácticas y piezas
+        run: uv run pytest -q
